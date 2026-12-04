@@ -1,4 +1,14 @@
 /**
+ * Turns a string into an XPath string literal, quoted so that text with
+ * apostrophes and/or double quotes still makes a valid expression.
+ * XPath 1.0 has no escape character, so text that contains both quote
+ * kinds is built with concat().
+ *
+ * @param {string} value - The text to quote.
+ * @returns {string} An XPath string literal that matches the text exactly.
+ */
+export function xpathLiteral(value: string): string;
+/**
  * Parses a selector string into a Selenium By locator.
  * Supports prefix-based strategies:
  * - 'id:value' -> By.id('value')
