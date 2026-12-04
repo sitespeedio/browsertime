@@ -1,5 +1,14 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.6.0 - 2026-12-04
+
+### Added
+* With `--videoParams.filmstripDiff`, each frame diff with changes now also has a `box`: where on the screen the changed pixels are, in percent of the frame. A change of a few pixels is almost impossible to find in the diff image, but it still sets Last Visual Change, sometimes seconds after the page looked done. On Wikipedia articles, a pulsing dot under the watchlist icon moves Last Visual Change to the end of the recording. Now a report can point at the spot that changed [#2681](https://github.com/sitespeedio/browsertime/pull/2681).
+* Updated the Docker image to Ubuntu noble-20261120.1 and Node.js 26.14.0 [#2679](https://github.com/sitespeedio/browsertime/pull/2679).
+
+### Fixed
+* Clicking on a link or element by its text failed when the text had an apostrophe, for example `commands.click.byLinkText("Don't miss")`. The text was put in an XPath between single quotes, so the XPath was not valid. This applies to the `byLinkText`, `byPartialLinkText` and `byText` commands in `click` and `mouse.singleClick` (also the `AndWait` versions) and to the `link:` and `text:` selectors. Text without an apostrophe gives the same XPath as before. The iOS Simulator video recording also broke when the result directory had a space in its path, because `xcrun` was started through a shell. Thank you [Ofri Peretz](https://github.com/ofri-peretz) for PR [#2678](https://github.com/sitespeedio/browsertime/pull/2678).
+
 ## 29.5.1 - 2026-11-26
 
 ### Fixed
