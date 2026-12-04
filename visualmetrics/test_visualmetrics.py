@@ -110,6 +110,14 @@ class TestVisualMetrics(unittest.TestCase):
             self.assertGreaterEqual(diff["changedPixels"], 0)
             self.assertGreaterEqual(diff["changedShare"], 0)
             self.assertLessEqual(diff["changedShare"], 100)
+            if diff["changedPixels"] > 0:
+                box = diff["box"]
+                self.assertGreater(box["width"], 0)
+                self.assertGreater(box["height"], 0)
+                self.assertLessEqual(box["x"] + box["width"], 100.01)
+                self.assertLessEqual(box["y"] + box["height"], 100.01)
+            else:
+                self.assertNotIn("box", diff)
         # The first frame has no predecessor, so no diff for it.
         self.assertFalse((frames_dir / "diff_000000.png").is_file())
 

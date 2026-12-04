@@ -1230,6 +1230,9 @@ def create_frame_diffs(directory):
     paths show the same picture. PNG on purpose: mostly-white plus
     sparse red compresses better than JPEG and keeps the marks crisp.
 
+    A frame with changes also gets a "box": the bounding box of the
+    changed pixels, in percent of the frame size.
+
     Runs before convert_to_jpeg (which only globs ms_*.png) while the
     frames are still lossless PNG.
 
@@ -1275,15 +1278,24 @@ def create_frame_diffs(directory):
                 str(Path(directory) / diff_name)
             )
             changed_pixels = int(changed.sum())
-            diffs.append(
-                {
-                    "time": int(stem[3:]),
-                    "changedPixels": changed_pixels,
-                    "changedShare": round(
-                        changed_pixels / changed.size * 100, 2
-                    ),
+            diff = {
+                "time": int(stem[3:]),
+                "changedPixels": changed_pixels,
+                "changedShare": round(changed_pixels / changed.size * 100, 2),
+            }
+            # The box tells a report where a change is: a few changed
+            # pixels are hard to find in the diff image.
+            if changed_pixels > 0:
+                height, width = changed.shape
+                ys = np.flatnonzero(changed.any(axis=1))
+                xs = np.flatnonzero(changed.any(axis=0))
+                diff["box"] = {
+                    "x": round(xs[0] / width * 100, 2),
+                    "y": round(ys[0] / height * 100, 2),
+                    "width": round((xs[-1] - xs[0] + 1) / width * 100, 2),
+                    "height": round((ys[-1] - ys[0] + 1) / height * 100, 2),
                 }
-            )
+            diffs.append(diff)
         if counts is not None and final is not None:
             cap = 10
             heat = np.sqrt(np.minimum(counts, cap) / cap)
