@@ -32,6 +32,16 @@
         return stack.slice(1);
       }
 
+    // The place and size of the element in the viewport, in CSS pixels
+    function toRect(rect) {
+      return {
+        x: Math.round(rect.x),
+        y: Math.round(rect.y),
+        width: Math.round(rect.width),
+        height: Math.round(rect.height)
+      };
+    }
+
     const supported = PerformanceObserver.supportedEntryTypes;
     if (!supported || supported.indexOf('layout-shift') === -1) {
       return;
@@ -64,14 +74,23 @@
         worstSession = current;
       }
 
-      const scoreAndHTML = {score: entry.value, domPath: [], startTime: entry.startTime, tags: []};
+      // rects has the place before and after the shift for each element in
+      // domPath: an element that changed size probably caused the shift
+      const scoreAndHTML = {score: entry.value, domPath: [], startTime: entry.startTime, tags: [], rects: []};
       for (let source of entry.sources) {
         try {
           if (source.node) {
             const html = getDomPath(source.node);
-            scoreAndHTML.domPath.push(html.join( ' > '));
             const tag = source.node.cloneNode(false);
+            // Get everything before we push, so the lists stay parallel
+            // also if one of them throws
+            const rects = {
+              previous: toRect(source.previousRect),
+              current: toRect(source.currentRect)
+            };
+            scoreAndHTML.domPath.push(html.join( ' > '));
             scoreAndHTML.tags.push(tag.outerHTML);
+            scoreAndHTML.rects.push(rects);
           }
         }
         catch(e) {}
