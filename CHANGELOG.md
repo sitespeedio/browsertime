@@ -1,5 +1,18 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.7.0 - 2026-12-12
+
+### Added
+* Each shift in `pageinfo.cumulativeLayoutShiftInfo` now has `rects`: where each element was and how big it was before and after the shift, in CSS pixels, in the same order as `domPath` and `tags`. Before, the list only told which elements moved, not where or how far. With the rectangles a report can show a shift on the video frames, and find an element that changed size and probably pushed the others down. sitespeed.io uses them to name the likely cause of the worst shift [#2692](https://github.com/sitespeedio/browsertime/pull/2692).
+* Updated the Docker image to Firefox 162 and Edge 159 [#2687](https://github.com/sitespeedio/browsertime/pull/2687) [#2688](https://github.com/sitespeedio/browsertime/pull/2688).
+
+### Fixed
+* The layout shift screenshot could be unreadable. Each rectangle was added to the same canvas path, so every fill painted all the earlier rectangles again, and a page with many shifts, for example an animated banner, became solid red with the labels on top of each other. Now each element gets one dashed box where it was before its first shift and one solid box where it was after its last shift, with one label in the top right corner. The limit for what to highlight is now for the sum of the shifts of an element, because an animation moves an element in many small shifts that are each below the limit [#2689](https://github.com/sitespeedio/browsertime/pull/2689).
+* The layout shift screenshot and `cumulativeLayoutShiftInfo` could show other shifts than the ones that give the CLS score. When a session window ended, it was saved under the highest score so far, so a smaller later session could replace the worst one, and the report explained the score with the wrong shifts [#2689](https://github.com/sitespeedio/browsertime/pull/2689) [#2690](https://github.com/sitespeedio/browsertime/pull/2690).
+* The elements in `cumulativeLayoutShiftInfo` were named by their position, like `div:eq(3)`, which is hard to find in the page. They now use the id, then the first class, like `div.mw-page-container`, and the position only when the element has neither [#2690](https://github.com/sitespeedio/browsertime/pull/2690).
+* The Firefox window recorder made no video when the result directory had an apostrophe in its path, for example `/Users/o'brien/`, because the frame paths for ffmpeg were not quoted. And when the frame list file could not be opened, the error was not handled and the video step never finished. Thank you [Ofri Peretz](https://github.com/ofri-peretz) for PR [#2686](https://github.com/sitespeedio/browsertime/pull/2686).
+* Updated chrome-har to 2.0.1. A JSON request body is now kept as text in the HAR `postData`, like in a HAR saved from Chrome. Before, it was changed to name/value params and data was lost: an empty array disappeared and a nested object became a value that is not a string [#2691](https://github.com/sitespeedio/browsertime/pull/2691).
+
 ## 29.6.0 - 2026-12-04
 
 ### Added
