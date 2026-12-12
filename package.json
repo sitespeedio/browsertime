@@ -20,7 +20,7 @@
     "yargs": "18.2.0"
   },
   "optionalDependencies": {
-    "jimp": "1.6.1",
+    "jimp": "1.7.0",
     "usb-power-profiling": "1.6.0"
   },
   "allowScripts": {
