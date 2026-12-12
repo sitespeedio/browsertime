@@ -11,7 +11,7 @@
     "@sitespeed.io/geckodriver": "0.37.2",
     "@sitespeed.io/log": "2.0.0",
     "@sitespeed.io/throttle": "6.2.0",
-    "chrome-har": "2.0.0",
+    "chrome-har": "2.0.1",
     "chrome-remote-interface": "0.34.0",
     "execa": "9.6.1",
     "fast-stats": "0.0.7",
