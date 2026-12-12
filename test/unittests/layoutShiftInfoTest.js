@@ -32,8 +32,20 @@ function element(nodeName, attributes = {}, parent) {
   return node;
 }
 
-function shift(startTime, value, node) {
-  return { startTime, value, hadRecentInput: false, sources: [{ node }] };
+function shift(startTime, value, node, previousRect, currentRect) {
+  const rect = { x: 0, y: 0, width: 100, height: 50 };
+  return {
+    startTime,
+    value,
+    hadRecentInput: false,
+    sources: [
+      {
+        node,
+        previousRect: previousRect ?? rect,
+        currentRect: currentRect ?? rect
+      }
+    ]
+  };
 }
 
 function run(entries) {
@@ -82,4 +94,25 @@ test('Names elements by id, then class, then position', t => {
     shifts.map(s => s.domPath[0]),
     ['body > div.mw-page-container', 'body > div:eq(3)', 'body > div#banner']
   );
+});
+
+test('Has the place before and after the shift for each element', t => {
+  const html = element('html', {}, { nodeName: '#document', childNodes: [] });
+  const body = element('body', {}, html);
+  const banner = element('div', { id: 'banner' }, body);
+  const shifts = run([
+    shift(
+      100,
+      0.1,
+      banner,
+      { x: 0, y: 0, width: 1000.4, height: 0 },
+      { x: 0, y: 0, width: 1000.4, height: 519.6 }
+    )
+  ]);
+  t.deepEqual(shifts[0].rects, [
+    {
+      previous: { x: 0, y: 0, width: 1000, height: 0 },
+      current: { x: 0, y: 0, width: 1000, height: 520 }
+    }
+  ]);
 });
