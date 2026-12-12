@@ -14,8 +14,13 @@
               sibCount++;
             }
           }
+          // A class tells more than a position: div.mw-page-container
+          // instead of div:eq(3)
+          const className = el.getAttribute ? (el.getAttribute('class') || '').trim().split(/\s+/)[0] : '';
           if ( el.hasAttribute && el.hasAttribute('id') && el.id != '' ) {
             stack.unshift(el.nodeName.toLowerCase() + '#' + el.id);
+          } else if ( className ) {
+            stack.unshift(el.nodeName.toLowerCase() + '.' + className);
           } else if ( sibCount > 1 ) {
             stack.unshift(el.nodeName.toLowerCase() + ':eq(' + sibIndex + ')');
           } else {
@@ -33,14 +38,15 @@
     }
     // See https://web.dev/layout-instability-api
     const observer = new PerformanceObserver(list => {});
-    let max = 0; 
+    // The shifts of the worst session, the one that gives the CLS score
+    let worstSession = [];
+    let worstScore = 0;
     let current = []; 
     let curr = 0; 
     let firstTs = Number.NEGATIVE_INFINITY; 
     let prevTs = Number.NEGATIVE_INFINITY;
     observer.observe({ type: 'layout-shift', buffered: true });
     const list = observer.takeRecords();
-    const maxSessionGap1sLimit5s = {};
     for (let entry of list) {
       if (entry.hadRecentInput) {
         continue;
@@ -49,12 +55,14 @@
       if (entry.startTime - firstTs > 5000 || entry.startTime - prevTs > 1000) {
         firstTs = entry.startTime;
         curr = 0;
-        maxSessionGap1sLimit5s[max] = [...current];
         current = []; 
       }
       prevTs = entry.startTime;
       curr += entry.value;
-      max = Math.max(max, curr);
+      if (curr > worstScore) {
+        worstScore = curr;
+        worstSession = current;
+      }
 
       const scoreAndHTML = {score: entry.value, domPath: [], startTime: entry.startTime, tags: []};
       for (let source of entry.sources) {
@@ -70,6 +78,6 @@
       }
       current.push(scoreAndHTML);
       }
-    return maxSessionGap1sLimit5s[max] ?  maxSessionGap1sLimit5s[max] : current;
+    return worstSession;
   })();
   
