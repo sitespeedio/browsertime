@@ -182,6 +182,7 @@ export class Measure {
      * @returns {Promise<unknown>} A promise that resolves with the collected metrics data.
      */
     stop(testedStartUrl: string): Promise<unknown>;
+    visualElementsBeforeVideoStop: any;
     /**
      * @private
      */
@@ -217,6 +218,13 @@ export class Measure {
      * @private
      */
     private _collectBrowserScripts;
+    /**
+     * Get the visual elements while the video still records. Returns
+     * undefined when Visual Metrics do not use them or the script fails, and
+     * then the result from the other page scripts is used.
+     * @private
+     */
+    private _getVisualElements;
     /**
      * @private
      */
