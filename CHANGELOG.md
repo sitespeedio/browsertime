@@ -1,5 +1,15 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.8.0 - 2026-12-13
+
+### Added
+* New metric `visualMetrics.LastLargeVisualChange`: the last frame where at least 1% of the screen changed. A small change that never stops, like a blinking cursor or a pulsing dot, sets Last Visual Change at the end of the recording, so that metric jumps between runs and does not tell when the page looked done. On a page without such changes the two metrics are the same. It uses the filmstrip frames and does not need `--videoParams.filmstripDiff` [#2695](https://github.com/sitespeedio/browsertime/pull/2695).
+* The text cursor is hidden while the video records, in Chrome, Edge and Firefox. A focused text field, for example a search box with autofocus, shows a blinking cursor, and each blink was a visual change: Last Visual Change was the end of the recording, 3 to 5 seconds on online.sitespeed.io where the page is done after half a second. The cursor is drawn by the browser and is not part of the page, and the style sheet that hides it adds no element to the page. Last Visual Change goes down for pages with a focused field after you update. Use `--videoParams.hideTextCursor false` to keep the cursor [#2694](https://github.com/sitespeedio/browsertime/pull/2694).
+
+### Fixed
+* The visual elements (the largest image, the largest heading and your own elements) are now read just before the video stops. They were read seconds later, so when the page changed in between, for example when a banner pushed the content down, Visual Metrics looked for an element at a place the video never showed. The metric was then 0 or the time of something else: on the Wikipedia Facebook page the largest image was 0 in about half of the runs, and it was the small wordmark instead of the infobox image [#2693](https://github.com/sitespeedio/browsertime/pull/2693).
+* The layout shift screenshot is now taken after the scripts that read the CLS, like the LCP screenshot. It was taken before them, so a banner that showed in between counted in the CLS but the screenshot had no boxes for it: on the Wikipedia mobile Sweden page the CLS was 0.56 from the donation banner and the screenshot showed nothing. The scripts now run a little earlier, so a shift right at the end of the test can be left out of the CLS where it was counted before [#TBD](https://github.com/sitespeedio/browsertime/pull/TBD).
+
 ## 29.7.0 - 2026-12-12
 
 ### Added
