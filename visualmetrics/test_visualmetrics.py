@@ -92,6 +92,37 @@ class TestVisualMetrics(unittest.TestCase):
         value, _ = vm.calculate_perceptual_speed_index(self.progress, "test_data")
         self.assertEqual(value, 947)
 
+    def test_last_large_visual_change(self):
+        shares = [
+            {"time": 100, "changedShare": 40},
+            {"time": 600, "changedShare": 1},
+            {"time": 6000, "changedShare": 0.01},
+        ]
+        # The last frame changed only a few pixels, like a blinking cursor
+        self.assertEqual(vm.last_large_visual_change(shares), 600)
+        self.assertIsNone(
+            vm.last_large_visual_change([{"time": 100, "changedShare": 0.5}])
+        )
+        self.assertIsNone(vm.last_large_visual_change([]))
+
+    def test_frame_change_shares_match_frame_diffs(self):
+        frames_dir = Path(self.tmp) / "shares"
+        frames_dir.mkdir()
+        for frame in sorted((HERE / "test_data").glob("ms_*.png")):
+            shutil.copy(frame, frames_dir)
+
+        shares = vm.frame_change_shares(str(frames_dir))
+        # No images are written without --framediff
+        self.assertEqual(list(frames_dir.glob("diff_*.png")), [])
+        diffs, _ = vm.create_frame_diffs(str(frames_dir))
+        self.assertEqual(
+            shares,
+            [
+                {"time": diff["time"], "changedShare": diff["changedShare"]}
+                for diff in diffs
+            ],
+        )
+
     def test_create_frame_diffs(self):
         frames_dir = Path(self.tmp) / "framediffs"
         frames_dir.mkdir()

@@ -1217,6 +1217,58 @@ def save_screenshot(directory, dest, quality):
 ##########################################################################
 
 
+# A pixel counts as changed when the sum of its channel deltas is more than
+# this. Lower values count compression noise as change.
+CHANGED_PIXEL_DELTA = 30
+
+# Last Large Visual Change is the last frame where at least this percent of
+# the screen changed. A blinking cursor or a small endless animation changes
+# a few pixels and sets Last Visual Change at the end of the recording; this
+# metric shows when the page stopped changing in a way a user notices.
+LARGE_CHANGE_SHARE = 1
+
+
+def frame_change_shares(directory):
+    """Return the percent of pixels that changed in each filmstrip frame
+    compared with the frame before, as create_frame_diffs does, but
+    without writing images."""
+    shares = []
+    try:
+        import numpy as np
+        from PIL import Image
+
+        files = sorted(glob.glob(str(Path(directory) / "ms_*.png")))
+        for previous_file, current_file in zip(files, files[1:]):
+            with Image.open(previous_file) as previous_image, Image.open(
+                current_file
+            ) as current_image:
+                previous = np.array(previous_image.convert("RGB"), dtype=int)
+                current = np.array(current_image.convert("RGB"), dtype=int)
+            if previous.shape != current.shape:
+                continue
+            changed = np.abs(previous - current).sum(axis=2) > CHANGED_PIXEL_DELTA
+            shares.append(
+                {
+                    "time": int(Path(current_file).stem[3:]),
+                    "changedShare": round(changed.sum() / changed.size * 100, 2),
+                }
+            )
+    except Exception:
+        logging.exception("Error calculating the frame changes")
+    return shares
+
+
+def last_large_visual_change(shares):
+    """Return the time of the last frame where at least LARGE_CHANGE_SHARE
+    percent of the screen changed, or None if no frame did."""
+    times = [
+        share["time"]
+        for share in shares
+        if share["changedShare"] >= LARGE_CHANGE_SHARE
+    ]
+    return times[-1] if times else None
+
+
 def create_frame_diffs(directory):
     """Write a diff image next to every filmstrip frame and return the
     changed-pixel counts.
@@ -1264,7 +1316,7 @@ def create_frame_diffs(directory):
             if previous.shape != current.shape:
                 continue
             delta = np.abs(previous - current).sum(axis=2)
-            changed = delta > 30
+            changed = delta > CHANGED_PIXEL_DELTA
             if counts is None:
                 counts = np.zeros(changed.shape, dtype=int)
             if counts.shape == changed.shape:
@@ -2225,6 +2277,17 @@ def main():
                 if instability:
                     metrics.append(
                         {"name": "Frame Instability", "value": instability}
+                    )
+
+            # Needs the filmstrip frames, but not --framediff: use its diffs
+            # when we have them, else count the changes without images.
+            if options.dir is not None and metrics is not None:
+                if not options.framediff:
+                    framediffs = frame_change_shares(directory)
+                large = last_large_visual_change(framediffs or [])
+                if large is not None:
+                    metrics.append(
+                        {"name": "Last Large Visual Change", "value": large}
                     )
 
             if options.screenshot is not None:
