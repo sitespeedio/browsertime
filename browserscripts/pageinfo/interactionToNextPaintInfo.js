@@ -193,7 +193,12 @@
       domPath: element ? getDomPath(element).join(' > ') : '',
       tagName: element ? element.tagName : '',
       className: element ? element.className : '',
-      tag: element ? element.cloneNode(false).outerHTML : ''
+      // A copy in a document without a window loads nothing: cloneNode() of an
+      // <img> in a <picture> downloaded its fallback image after the test
+      tag: element
+        ? document.implementation.createHTMLDocument('').importNode(element, false)
+            .outerHTML
+        : ''
     };
   }
 })({});

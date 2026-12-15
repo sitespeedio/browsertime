@@ -82,7 +82,9 @@
                 tagName: element ? element.tagName : '',
                 className: element ? element.className : '',
                 domPath:  element ? (getDomPath(element)).join( ' > ') : '',
-                tag: element ? (element.cloneNode(false)).outerHTML : '',
+                // A copy in a document without a window loads nothing: cloneNode() of an
+                // <img> in a <picture> downloaded its fallback image after the test
+                tag: element ? document.implementation.createHTMLDocument('').importNode(element, false).outerHTML : '',
                 ttfb: Number(ttfb.toFixed(0)),
                 resourceLoadDelay: Number(resourceLoadDelay.toFixed(0)),
                 resourceLoadDuration: Number(resourceLoadDuration.toFixed(0)),

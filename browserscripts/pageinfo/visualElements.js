@@ -122,7 +122,11 @@
         ? element.src.substring(element.src.lastIndexOf('/') + 1)
         : undefined;
       const rect = getRect(element);
-      const tag = element.cloneNode(false);
+      // A copy in a document without a window loads nothing: cloneNode() of an
+      // <img> in a <picture> downloaded its fallback image after the test
+      const tag = document.implementation
+        .createHTMLDocument('')
+        .importNode(element, false);
 
       elementByType[type] = {
         name: type,
