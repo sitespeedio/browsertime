@@ -1,5 +1,10 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.8.1 - 2026-12-15
+
+### Fixed
+* The page scripts that read the LCP element, the visual elements, the layout shift elements and the INP element downloaded images after the test. To save the HTML tag of an element, they made a copy of it, and a copy of an `img` inside a `picture` has no `source` elements, so Chrome downloaded the fallback in its `src`: a PNG where the page loaded AVIF. Since 29.8.0 the visual elements are read before the video stops, so with `--visualElements` those downloads ended up in the HAR. On www.sitespeed.io the HAR got two extra PNG requests late in the waterfall, which added to the page weight and the number of requests. The copy is now made in a document without a window, which never loads anything and gives the same tag [#2697](https://github.com/sitespeedio/browsertime/pull/2697).
+
 ## 29.8.0 - 2026-12-13
 
 ### Added
@@ -8,7 +13,7 @@
 
 ### Fixed
 * The visual elements (the largest image, the largest heading and your own elements) are now read just before the video stops. They were read seconds later, so when the page changed in between, for example when a banner pushed the content down, Visual Metrics looked for an element at a place the video never showed. The metric was then 0 or the time of something else: on the Wikipedia Facebook page the largest image was 0 in about half of the runs, and it was the small wordmark instead of the infobox image [#2693](https://github.com/sitespeedio/browsertime/pull/2693).
-* The layout shift screenshot is now taken after the scripts that read the CLS, like the LCP screenshot. It was taken before them, so a banner that showed in between counted in the CLS but the screenshot had no boxes for it: on the Wikipedia mobile Sweden page the CLS was 0.56 from the donation banner and the screenshot showed nothing. The scripts now run a little earlier, so a shift right at the end of the test can be left out of the CLS where it was counted before [#TBD](https://github.com/sitespeedio/browsertime/pull/TBD).
+* The layout shift screenshot is now taken after the scripts that read the CLS, like the LCP screenshot. It was taken before them, so a banner that showed in between counted in the CLS but the screenshot had no boxes for it: on the Wikipedia mobile Sweden page the CLS was 0.56 from the donation banner and the screenshot showed nothing. The scripts now run a little earlier, so a shift right at the end of the test can be left out of the CLS where it was counted before [#2696](https://github.com/sitespeedio/browsertime/pull/2696).
 
 ## 29.7.0 - 2026-12-12
 
