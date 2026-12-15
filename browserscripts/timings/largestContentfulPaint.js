@@ -76,7 +76,9 @@
       tagName: largestEntry.element ? largestEntry.element.tagName : '',
       className :largestEntry.element ? largestEntry.element.className : '',
       domPath:  largestEntry.element ? (getDomPath(largestEntry.element)).join( ' > ') : '',
-      tag: largestEntry.element ? (largestEntry.element.cloneNode(false)).outerHTML : '',
+      // A copy in a document without a window loads nothing: cloneNode() of an
+      // <img> in a <picture> downloaded its fallback image after the test
+      tag: largestEntry.element ? document.implementation.createHTMLDocument('').importNode(largestEntry.element, false).outerHTML : '',
       ttfb: Number(ttfb.toFixed(0)),
       resourceLoadDelay: Number(resourceLoadDelay.toFixed(0)),
       resourceLoadDuration: Number(resourceLoadDuration.toFixed(0)),

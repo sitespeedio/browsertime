@@ -81,7 +81,11 @@
         try {
           if (source.node) {
             const html = getDomPath(source.node);
-            const tag = source.node.cloneNode(false);
+            // A copy in a document without a window loads nothing: cloneNode() of an
+            // <img> in a <picture> downloaded its fallback image after the test
+            const tag = document.implementation
+              .createHTMLDocument('')
+              .importNode(source.node, false);
             // Get everything before we push, so the lists stay parallel
             // also if one of them throws
             const rects = {

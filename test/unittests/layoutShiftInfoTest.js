@@ -25,8 +25,7 @@ function element(nodeName, attributes = {}, parent) {
     parentNode: parent,
     childNodes: [],
     hasAttribute: name => name in attributes,
-    getAttribute: name => attributes[name],
-    cloneNode: () => ({ outerHTML: `<${nodeName}>` })
+    getAttribute: name => attributes[name]
   };
   if (parent) parent.childNodes.push(node);
   return node;
@@ -50,6 +49,16 @@ function shift(startTime, value, node, previousRect, currentRect) {
 
 function run(entries) {
   return vm.runInNewContext(script, {
+    // The script copies an element into a document without a window
+    document: {
+      implementation: {
+        createHTMLDocument: () => ({
+          importNode: node => ({
+            outerHTML: `<${node.nodeName.toLowerCase()}>`
+          })
+        })
+      }
+    },
     PerformanceObserver: class {
       static supportedEntryTypes = ['layout-shift'];
       observe() {}
