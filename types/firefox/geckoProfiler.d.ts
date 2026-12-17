@@ -6,7 +6,7 @@ export class GeckoProfiler {
     firefoxConfig: any;
     options: any;
     start(): Promise<any>;
-    stop(index: any, url: any, result: any): Promise<void>;
+    stop(index: any, url: any, result: any): Promise<any>;
     addMetaData(): void;
 }
 //# sourceMappingURL=geckoProfiler.d.ts.map
