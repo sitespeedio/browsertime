@@ -1,5 +1,11 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.9.0 - 2026-12-17
+
+### Added
+* Long tasks and CPU time for Firefox, read from the Gecko profile (`--firefox.geckoProfiler`). Firefox has no Long Task API for pages, so a Firefox test had no long tasks, no Total Blocking Time and almost no CPU data, also when the profiler had recorded everything. Browsertime now reads the main thread of the tested page from the profile: the time per kind of work in `cpu.categories` (in Firefox's own categories), the CPU time per script in `cpu.urls`, and the long tasks. The long tasks go where the Chrome long tasks go (`pageinfo.longTask` and the long task metrics), so the HAR gets them the same way. Total Blocking Time is not added to the Google Web Vitals, because the profiler makes the tasks longer than in a run without it [#2698](https://github.com/sitespeedio/browsertime/pull/2698).
+* New connectivity profile `wifi` (`-c wifi`): 240 Mbps down, 120 Mbps up and 1 ms RTT, the same as WebPageTest's WiFi profile (WebPageTest says 2 ms: our profiles use half of WebPageTest's RTT, like `cable` with 14 ms where WebPageTest says 28 ms). There was no profile between `cable` (5 Mbps) and `native`, and on a server in a data centre `native` is much faster than the connection of any user [#2699](https://github.com/sitespeedio/browsertime/pull/2699).
+
 ## 29.8.1 - 2026-12-15
 
 ### Fixed
