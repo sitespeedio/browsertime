@@ -30,6 +30,10 @@
       info.renderDuration = entry.renderStart ? (entry.startTime + entry.duration) - entry.renderStart: 0;
       info.preLayoutDuration =  entry.styleAndLayoutStart ? entry.styleAndLayoutStart - entry.renderStart : 0;
       info.styleAndLayoutDuration = entry.styleAndLayoutStart ? (entry.startTime + entry.duration) - entry.styleAndLayoutStart : 0
+      // styleAndLayoutDuration also includes paint. Newer Chrome versions
+      // give style and layout one by one.
+      info.styleDuration = entry.styleDuration;
+      info.layoutDuration = entry.layoutDuration;
       
       info.scripts = [];
       for (let script of entry.scripts) {
@@ -45,6 +49,8 @@
         s.executionStart = script.executionStart;
         s.pauseDuration = script.pauseDuration;
         s.forcedStyleAndLayoutDuration = script.forcedStyleAndLayoutDuration;
+        s.forcedStyleDuration = script.forcedStyleDuration;
+        s.forcedLayoutDuration = script.forcedLayoutDuration;
         s.invoker = script.invoker;
         s.invokerType = script.invokerType;
         s.sourceFunctionName = script.sourceFunctionName;
