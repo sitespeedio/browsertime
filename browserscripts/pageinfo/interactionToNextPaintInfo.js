@@ -183,7 +183,41 @@
     })[0];
     let element = longestEntry.target;
 
+    // INP ends at the next paint, but the content that the interaction
+    // shows can paint later. Chrome tells when the largest one painted.
+    let contentfulPaint;
+    if (
+      PerformanceObserver.supportedEntryTypes.includes(
+        'interaction-contentful-paint'
+      )
+    ) {
+      const icpObserver = new PerformanceObserver(list => {});
+      icpObserver.observe({
+        type: 'interaction-contentful-paint',
+        buffered: true
+      });
+      const icp = icpObserver
+        .takeRecords()
+        .filter(entry => entry.interactionId === inp.id)
+        .pop();
+      const paint = icp && icp.largestContentfulPaint;
+      if (paint) {
+        contentfulPaint = {
+          time: Number(
+            (
+              Math.max(paint.renderTime, paint.loadTime) -
+              longestEntry.startTime
+            ).toFixed(0)
+          ),
+          size: paint.size,
+          url: paint.url,
+          element: getSelector(paint.element)
+        };
+      }
+    }
+
     return {
+      contentfulPaint,
       latency: inp.latency,
       entries: cleanedEntries,
       eventType: longestEntry.name,
