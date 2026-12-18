@@ -1,5 +1,13 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.10.0 - 2026-12-18
+
+### Added
+* Long animation frames now have the style and the layout time apart, in Chrome 157 and later. The frame had only `styleAndLayoutStart`, so the time between that and the end of the frame was style, layout and paint together, and you could not tell which one made a frame slow. Each frame in `pageinfo.loaf` now has `styleDuration` and `layoutDuration`, and each script has `forcedStyleDuration` and `forcedLayoutDuration`, the time a script made the browser calculate style or layout before it was ready (layout thrashing) [#2702](https://github.com/sitespeedio/browsertime/pull/2702).
+* The INP details (`pageinfo.interactionToNextPaintInfo`) now have `contentfulPaint` in Chrome 151 and later: when the largest content that the INP interaction painted was on the screen (ms after the interaction), its size, its URL if it is an image and its element. INP ends at the next paint, but the content that the interaction shows, like a new list or an opened menu, can paint later. Browsers without Interaction Contentful Paint give no value [#2703](https://github.com/sitespeedio/browsertime/pull/2703).
+* Container Timing: when a part of the page painted, not only one element. Mark a container with the `containertiming` attribute (`<section containertiming="product-list">`), and `timings.containerTimings` gets the first and the last paint in it, the painted area and the last painted element. The API is not on by default in the browsers yet, so Browsertime turns it on in Chrome and Edge (`--enable-blink-features=ContainerTiming`) and in Firefox (`dom.enable_container_timing`). If you give your own `--chrome.args=enable-blink-features=...`, Browsertime adds `ContainerTiming` to it, because Chrome only uses the last copy of a switch. Pages without the attribute get no container timings [#2704](https://github.com/sitespeedio/browsertime/pull/2704).
+* The Google Web Vitals (`googleWebVitals`) now have INP for Firefox and Safari 26.2 and later, and TTFB for Firefox. Browsertime already collected the values, but only Chrome copied them there, so the tools that read the Web Vitals, like budgets, Graphite and compare, had no INP for Firefox and Safari [#2705](https://github.com/sitespeedio/browsertime/pull/2705).
+
 ## 29.9.0 - 2026-12-17
 
 ### Added
