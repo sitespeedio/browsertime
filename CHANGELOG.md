@@ -1,5 +1,13 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.11.0 - 2026-12-19
+
+### Added
+* Accept or reject the cookie consent before the test with `--consent accept` or `--consent reject`. Most sites in Europe show a consent dialog on the first visit, so a test measured the dialog and not the page, and a page without consent loads fewer third parties than for most returning visitors. Browsertime now loads the URL, gives the consent, clears the cache but keeps the cookies, and then tests the URL. It uses the API of OneTrust, Didomi, Cookiebot, Usercentrics and Cookie Information, the buttons of Complianz, CookieYes, Consentmanager, TrustArc, Quantcast and Google Funding Choices, the dialogs in an iframe (Sourcepoint), and else a button with a common text in English, Swedish, German or French (this is how CookieTractor, Termly and many WordPress plugins work). The log tells which one it used. It works for Chrome and Edge. In a script, use `commands.consent.accept()` or `commands.consent.reject()` [#2709](https://github.com/sitespeedio/browsertime/pull/2709).
+
+### Fixed
+* The style recalculation time before the first paint could be NaN, and the report said "NaN s of restyling before the page painted". Chrome can also log the style recalculation as an event without a duration, and it was added to the total. Now it is skipped [#2708](https://github.com/sitespeedio/browsertime/pull/2708).
+
 ## 29.10.1 - 2026-12-19
 
 ### Fixed
