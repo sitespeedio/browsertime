@@ -50,8 +50,11 @@
               const resourceEntry = resourceEntries.length > 0 ? resourceEntries[resourceEntries.length - 1] : null;
               if (resourceEntry) {
                 resourceLoadDelay = resourceEntry.startTime - ttfb;
-                resourceLoadDuration = resourceEntry.responseEnd - resourceEntry.startTime;
-                elementRenderDelay = lcpTime - resourceEntry.responseEnd;
+                // A video can paint before it is downloaded. Count the
+                // download up to the paint, so the parts add up to LCP.
+                const loadEnd = Math.min(resourceEntry.responseEnd, lcpTime);
+                resourceLoadDuration = loadEnd - resourceEntry.startTime;
+                elementRenderDelay = lcpTime - loadEnd;
               } else {
                   // If resource entry not found, set delays appropriately
                   resourceLoadDelay = 0;
