@@ -146,6 +146,11 @@ export class Commands {
      */
     cache: Cache;
     /**
+     * Accepts or rejects the cookie consent on the page that is open.
+     * @type {Consent}
+     */
+    consent: Consent;
+    /**
      * Manages browser cookies — get, set, delete individual or all cookies.
      * @type {Cookie}
      */
@@ -440,6 +445,7 @@ import { JavaScript } from './command/javaScript.js';
 import { Switch } from './command/switch.js';
 import { Watch as StopWatch } from './command/stopWatch.js';
 import { Cache } from './command/cache.js';
+import { Consent } from './command/consent.js';
 import { Cookie } from './command/cookie.js';
 import { Meta } from './command/meta.js';
 import { Screenshot } from './command/screenshot.js';
