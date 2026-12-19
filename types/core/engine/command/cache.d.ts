@@ -35,6 +35,7 @@ export class Cache {
      * Clears the browser cache while keeping the cookies.
      *
      * For Chrome and Edge, it uses the Chrome DevTools Protocol (CDP) command to clear the cache.
+     * For Firefox, it clears the network, image, style and script caches.
      * If the browser is not supported, logs an error message.
      *
      * @async

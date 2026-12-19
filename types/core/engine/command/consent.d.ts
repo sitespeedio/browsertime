@@ -11,7 +11,7 @@
  * await commands.navigate('https://www.example.com/');
  * await commands.consent.accept();
  * await commands.cache.clearKeepCookies();
- * await commands.navigate('data:text/html;charset=utf-8,<html><body></body></html>');
+ * await commands.navigate('about:blank');
  * await commands.measure.start('https://www.example.com/');
  */
 export class Consent {
