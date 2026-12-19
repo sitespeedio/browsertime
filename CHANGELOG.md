@@ -1,5 +1,13 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.12.0 - 2026-12-19
+
+### Added
+* `--consent accept` and `--consent reject` now work in Firefox too. After the consent, Browsertime must clear the cache but keep the cookies, and before only Chrome and Edge could do that. Firefox now clears its network, image, style and script caches, so the test has the consent and a cold cache. `commands.cache.clearKeepCookies()` also works in Firefox, so a script can do the same [#2710](https://github.com/sitespeedio/browsertime/pull/2710).
+
+### Fixed
+* The example for `commands.consent` went to a `data:` URL before the measurement. Firefox does not let a page navigate to a `data:` URL, so the video started with the page from before. The example now uses `about:blank`, which works in all browsers [#2710](https://github.com/sitespeedio/browsertime/pull/2710).
+
 ## 29.11.0 - 2026-12-19
 
 ### Added
