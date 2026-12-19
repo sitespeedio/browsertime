@@ -1,5 +1,12 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.10.1 - 2026-12-19
+
+### Fixed
+* A page that could not load now tells why. The error only said "Failed to load" and the URL, and the reason from the browser was lost, so you had to run again with the log to see it. Now the error has it, for example `Could not load https://example.com/: ERR_NAME_NOT_RESOLVED` or `ERR_CONNECTION_REFUSED`. The error also no longer points to a line in the code of the tool that started Browsertime, such as `analyzer.js line 358` in sitespeed.io, as if it was a line in your script [#2706](https://github.com/sitespeedio/browsertime/pull/2706).
+* The LCP phase breakdown could show a negative element render delay, for example -82 ms. A video can paint its first frame before it is downloaded, and the delay was the time from the end of the download to the paint. Now the download is counted up to the paint, so the render delay is 0 and the phases add up to the LCP [#2706](https://github.com/sitespeedio/browsertime/pull/2706).
+* The effective FPS in the frame stability data could be far above the refresh rate of the screen, for example 180 FPS on a page that was mostly static. Chrome can show more than one frame at the same screen refresh, and each one was counted. Now the screen updates are counted [#2707](https://github.com/sitespeedio/browsertime/pull/2707).
+
 ## 29.10.0 - 2026-12-18
 
 ### Added
