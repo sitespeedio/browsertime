@@ -108,6 +108,34 @@ test('counts presented frames, fps and the longest gap', t => {
   t.deepEqual(result.longestGap, { duration: 83.3, startTime: 116.7 });
 });
 
+test('frames presented on the same vsync count as one screen update', t => {
+  const trace = makeTrace([
+    ...reporter('0x1', 'STATE_PRESENTED_ALL', {
+      sequence: 1,
+      beginTs: 100_000,
+      endTs: 110_000
+    }),
+    ...reporter('0x2', 'STATE_PRESENTED_ALL', {
+      sequence: 2,
+      beginTs: 100_000,
+      endTs: 126_667
+    }),
+    ...reporter('0x3', 'STATE_PRESENTED_PARTIAL', {
+      sequence: 3,
+      beginTs: 110_000,
+      endTs: 126_677
+    }),
+    ...reporter('0x4', 'STATE_PRESENTED_ALL', {
+      sequence: 4,
+      beginTs: 116_000,
+      endTs: 126_667
+    })
+  ]);
+  const result = computeFrameStability(trace);
+  t.is(result.presented, 4);
+  t.is(result.effectiveFps, 60);
+});
+
 test('only dropped frames affecting smoothness count as dropped', t => {
   const trace = makeTrace([
     ...reporter('0x1', 'STATE_DROPPED', {
