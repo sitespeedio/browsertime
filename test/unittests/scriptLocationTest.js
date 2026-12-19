@@ -50,3 +50,12 @@ test('Give nothing when the stack has no user script', t => {
   t.is(getScriptLocation(error), undefined);
   t.is(getScriptLocation(), undefined);
 });
+
+test('Give nothing for the code that started Browsertime', t => {
+  const error = errorWithStack(
+    `    at SeleniumRunner.loadAndWait (${path.join(browsertimeLib, 'core', 'seleniumRunner.js')}:398:19)`,
+    `    at async Iteration.run (${path.join(browsertimeLib, 'core', 'engine', 'iteration.js')}:291:7)`,
+    `    at async analyzeUrl (${path.join(path.sep, 'usr', 'src', 'app', 'lib', 'plugins', 'browsertime', 'analyzer.js')}:358:18)`
+  );
+  t.is(getScriptLocation(error), undefined);
+});
