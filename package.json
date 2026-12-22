@@ -13,14 +13,14 @@
     "@sitespeed.io/throttle": "6.2.0",
     "chrome-har": "2.0.1",
     "chrome-remote-interface": "0.34.0",
-    "execa": "9.6.1",
+    "execa": "10.2.1",
     "fast-stats": "0.0.7",
     "ff-test-bidi-har-export": "0.0.22",
-    "selenium-webdriver": "4.51.0",
-    "yargs": "18.2.0"
+    "selenium-webdriver": "4.55.0",
+    "yargs": "18.2.1"
   },
   "optionalDependencies": {
-    "jimp": "1.6.1",
+    "jimp": "2.3.1",
     "usb-power-profiling": "1.6.0"
   },
   "allowScripts": {
@@ -30,17 +30,17 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
-    "@types/selenium-webdriver": "4.35.5",
-    "ava": "6.4.1",
-    "clean-jsdoc-theme": "4.3.2",
-    "eslint": "10.4.0",
-    "eslint-config-prettier": "10.1.8",
-    "eslint-plugin-prettier": "5.5.5",
-    "eslint-plugin-unicorn": "64.0.0",
+    "@types/selenium-webdriver": "4.35.7",
+    "ava": "8.6.0",
+    "clean-jsdoc-theme": "5.5.0",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-prettier": "5.5.7",
+    "eslint-plugin-unicorn": "81.0.2",
     "jsdoc": "4.0.5",
-    "prettier": "3.8.3",
-    "serve-handler": "6.1.7",
-    "typescript": "5.9.3"
+    "prettier": "3.10.3",
+    "serve-handler": "6.1.8",
+    "typescript": "7.0.2"
   },
   "engines": {
     "node": ">=22.0.0"
