@@ -6,6 +6,9 @@ on:
   pull_request:
     branches:
     - main
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -38,7 +41,7 @@ jobs:
       with:
         firefox-version: '149.0'
     - name: Install Browsertime
-      run: npm ci
+      run: npm ci --ignore-scripts
     - name: Run unit tests
       run: BROWSER=${{ matrix.browser }} npm test
       #uses: GabrielBB/xvfb-action@v1.6
