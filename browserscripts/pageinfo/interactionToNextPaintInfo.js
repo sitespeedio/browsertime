@@ -203,10 +203,11 @@
       const paint = icp && icp.largestContentfulPaint;
       if (paint) {
         contentfulPaint = {
+          // The ICP startTime is the start of the interaction, which can be
+          // before the start of the longest event (pointerdown before click)
           time: Number(
             (
-              Math.max(paint.renderTime, paint.loadTime) -
-              longestEntry.startTime
+              Math.max(paint.renderTime, paint.loadTime) - icp.startTime
             ).toFixed(0)
           ),
           size: paint.size,
