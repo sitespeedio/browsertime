@@ -6,6 +6,9 @@ on:
   pull_request:
     branches:
     - main
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -25,6 +28,6 @@ jobs:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
     - name: Install Browsertime
-      run: npm ci
+      run: npm ci --ignore-scripts
     - name: Lint
       run: npm run lint

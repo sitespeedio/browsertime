@@ -6,6 +6,9 @@ on:
   pull_request:
     branches:
     - main
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -30,7 +33,7 @@ jobs:
       with:
         chrome-version: dev
     - name: Install Browsertime
-      run: npm ci
+      run: npm ci --ignore-scripts
     - name: Install ffmpeg
       uses: AnimMouse/setup-ffmpeg@ae28d57dabbb148eff63170b6bf7f2b60062cbae # v1.2.3
       with:

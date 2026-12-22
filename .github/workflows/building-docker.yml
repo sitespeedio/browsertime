@@ -8,6 +8,9 @@ on:
   # (GitHub anti-loop guard). workflow_dispatch is the one event
   # GITHUB_TOKEN can raise.
   workflow_dispatch:
+permissions:
+  contents: read
+
 jobs:
   docker:
     runs-on: ubuntu-22.04

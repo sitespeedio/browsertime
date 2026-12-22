@@ -27,7 +27,7 @@ WORKDIR /usr/src/app
 VOLUME /browsertime
 
 COPY package.* /usr/src/app/
-RUN npm install --production
+RUN npm install --production --ignore-scripts
 # The driver packages have no install script. Install the drivers now, so that a test does not download them.
 # On ARM64, Chromedriver is in the base image and Edge is not available.
 RUN node node_modules/@sitespeed.io/geckodriver/install.js && \
