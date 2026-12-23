@@ -31,7 +31,7 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@types/selenium-webdriver": "4.35.7",
-    "ava": "6.4.1",
+    "ava": "8.6.1",
     "clean-jsdoc-theme": "4.3.3",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
