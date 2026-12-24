@@ -1,5 +1,14 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.12.1 - 2026-12-24
+
+### Added
+* Updated selenium-webdriver to 4.55.0, and `ws`, `cross-spawn` and `brace-expansion` to versions with security fixes [#2718](https://github.com/sitespeedio/browsertime/pull/2718) [#2720](https://github.com/sitespeedio/browsertime/pull/2720).
+
+### Fixed
+* With `--firefox.perfStats`, a test failed when Firefox could not start PerfStats. Now the log has a warning and the test runs without the PerfStats data [#2712](https://github.com/sitespeedio/browsertime/pull/2712).
+* The time until the content of the INP interaction painted (`contentfulPaint` in `pageinfo.interactionToNextPaintInfo`) was counted from the start of the longest event of the interaction, not from the start of the interaction. For a click they are the same in Chrome, but an interaction where another event was the longest got a time that was too short [#2711](https://github.com/sitespeedio/browsertime/pull/2711).
+
 ## 29.12.0 - 2026-12-19
 
 ### Added
