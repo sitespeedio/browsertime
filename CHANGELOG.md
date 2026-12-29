@@ -1,5 +1,10 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.12.2 - 2026-12-29
+
+### Fixed
+* Chrome: the render-blocking status in the HAR (`_renderBlocking`) and in `renderBlocking.requests` now comes only from requests of the page, not from requests in an iframe. A request in an iframe blocks only the iframe, so a video player or an ad in an iframe was reported as blocking the first render of the page. The fix is both in Browsertime, for the data from the trace when you use `--chrome.timeline`, and in chrome-har 2.0.2, for the HAR from all tests [#2721](https://github.com/sitespeedio/browsertime/pull/2721) [#2722](https://github.com/sitespeedio/browsertime/pull/2722).
+
 ## 29.12.1 - 2026-12-24
 
 ### Added
