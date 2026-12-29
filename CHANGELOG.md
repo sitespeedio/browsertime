@@ -1,5 +1,14 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.13.0 - 2026-12-29
+
+### Added
+* `--consent` and `commands.consent` find the consent button in more languages: Norwegian, Danish, Finnish, Italian, Spanish, Portuguese, Dutch, Polish, Czech and Romanian, and more texts in German and French, for example *Godta alle*, *Accetta tutto* and *Aceptar todo*. Before, only English, Swedish, German and French worked, so a test of a site in another language measured the page under the consent dialog. The whole text of the button must match [#2725](https://github.com/sitespeedio/browsertime/pull/2725).
+* The result tells if the cookie consent was given. With `--consent`, `info.consent` in the JSON has the mode and how the consent was given in each run, for example `{"mode": "accept", "given": ["button with the text \"godta alle\" in an iframe"]}`. An empty string means that no consent was found in that run. Before, you had to read the log to know if a run measured the page or the consent dialog [#2723](https://github.com/sitespeedio/browsertime/pull/2723).
+
+### Fixed
+* `--consent` did not work from the Browsertime command line: it always logged that it only works when you test a URL. sitespeed.io was not affected. With one URL, Browsertime now gives the consent [#2724](https://github.com/sitespeedio/browsertime/pull/2724).
+
 ## 29.12.2 - 2026-12-29
 
 ### Fixed
