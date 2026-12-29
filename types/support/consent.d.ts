@@ -9,6 +9,8 @@ export function giveConsentOnPage(browser: any, mode: string): Promise<string>;
 /**
  * Load the URL, give cookie consent and clear the cache but keep the
  * cookies, so the measured page has the consent and a cold cache.
+ * @returns {Promise<string|undefined>} How the consent was given, an empty
+ * string if it was not found, or undefined if the browser cannot do it.
  */
-export function consent(browser: any, engineDelegate: any, pageCompleteCheck: any, options: any, url: any, commands: any): Promise<void>;
+export function consent(browser: any, engineDelegate: any, pageCompleteCheck: any, options: any, url: any, commands: any): Promise<string | undefined>;
 //# sourceMappingURL=consent.d.ts.map
