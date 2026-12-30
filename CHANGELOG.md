@@ -1,5 +1,11 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.15.0 - 2026-12-30
+
+### Added
+* `--consent` and `commands.consent` find the consent button in more languages: Hungarian, Greek, Bulgarian, Croatian, Slovak, Slovenian, Lithuanian, Latvian, Catalan and Turkish, and more texts in Czech and Estonian, for example *Prijať všetko*, *Sprejmi vse* and *Pieņemt visus*. A site with its own consent dialog in one of those languages was measured under the dialog [#2731](https://github.com/sitespeedio/browsertime/pull/2731).
+* `--consent` finds the consent buttons of the BBC (*I agree* and *I do not agree*) and of ERR in Estonia (*Nõustun kõigi küpsistega* and *Nõustun vajalike küpsistega*) [#2730](https://github.com/sitespeedio/browsertime/pull/2730).
+
 ## 29.14.0 - 2026-12-30
 
 ### Added
