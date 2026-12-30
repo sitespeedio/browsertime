@@ -1,5 +1,14 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.16.0 - 2026-12-30
+
+### Added
+* `--consent` and `commands.consent` find the consent buttons of the GOV.UK Design System (*Accept additional cookies* and *Reject additional cookies*), which many UK public sites use, and the reject button of Skatteverket (*Tillåt endast nödvändiga*) [#2733](https://github.com/sitespeedio/browsertime/pull/2733).
+* `--consent` and `commands.consent` find Swedish consent buttons that say *kakor* and not *cookies*, for example *Godkänn alla kakor* and *Godkänn nödvändiga kakor* on Polisen [#2734](https://github.com/sitespeedio/browsertime/pull/2734).
+
+### Fixed
+* `--consent` finds the consent button when the dialog is built of web components, where the text is on a component like `<my-button>Accept</my-button>` and the real button is in its shadow root, also when that is inside another shadow root. Before, the test measured the page under the dialog, for example on Skatteverket [#2732](https://github.com/sitespeedio/browsertime/pull/2732).
+
 ## 29.15.0 - 2026-12-30
 
 ### Added
