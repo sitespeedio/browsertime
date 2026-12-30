@@ -1,5 +1,14 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.14.0 - 2026-12-30
+
+### Added
+* `--consent` and `commands.consent` find more consent buttons: *accept and continue* in all the supported languages (for example *Zustimmen und weiter*, *Accetta e continua* and *Hyväksy ja jatka*), and more Polish texts (*Przejdź do serwisu*, *Zezwól na wszystkie* and *Odrzuć*). Many news sites show a consent wall where the only other choice is a paid subscription, so the test measured the consent wall instead of the page [#2727](https://github.com/sitespeedio/browsertime/pull/2727).
+
+### Fixed
+* `--consent` clicks the Cookiebot button when the site also uses the IAB consent framework. The Cookiebot API did not save the IAB consent there, so the dialog came back and the test measured the page under it, while the result said that the consent was given [#2728](https://github.com/sitespeedio/browsertime/pull/2728).
+* Firefox on Linux: the settings in the result show the path to Firefox. Before, they showed `[object Object]` [#2726](https://github.com/sitespeedio/browsertime/pull/2726).
+
 ## 29.13.0 - 2026-12-29
 
 ### Added
