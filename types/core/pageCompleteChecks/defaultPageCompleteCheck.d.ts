@@ -1,0 +1,2 @@
+export const defaultPageCompleteCheck: "\nreturn (function(waitTime) {\n    try { \n            var end = window.performance.timing.loadEventEnd;\n            var start= window.performance.timing.navigationStart;\n            return (end > 0) && (performance.now() > end - start + waitTime);\n    } \n    catch(e) {\n        return true;\n    }\n})(arguments[arguments.length - 1]);\n";
+//# sourceMappingURL=defaultPageCompleteCheck.d.ts.map
