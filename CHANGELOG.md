@@ -1,5 +1,10 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.16.1 - 2026-12-31
+
+### Fixed
+* `--consent` gives the consent in a browser session of its own and then tests the URL in a new browser session with the same cookies. Before, the test reused the connection and the DNS answer from the page load that gave the consent, so the measured page had no DNS lookup, connect or TLS handshake, and TTFB and the metrics after it were too fast. This works in Chrome, Edge and Firefox. Expect TTFB to go up for tests with `--consent` when you update [#2736](https://github.com/sitespeedio/browsertime/pull/2736).
+
 ## 29.16.0 - 2026-12-30
 
 ### Added
