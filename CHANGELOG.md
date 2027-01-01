@@ -1,5 +1,13 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.17.0 - 2027-01-01
+
+### Added
+* Browsertime tells when a bot protection answered with a challenge instead of the page. Then the metrics are for the challenge page, not for the page that you test. Browsertime logs an error for each run that got a challenge, and the result has `info.botChallenge` with the name of the bot protection and the runs. It finds the Cloudflare challenge (the `cf-mitigated` header) [#2740](https://github.com/sitespeedio/browsertime/pull/2740).
+
+### Fixed
+* The Firefox HAR has the redirect URL and the content size. The HAR from Firefox always had an empty redirect URL and a content size of 0, so tools that read the HAR saw no redirects and no content. The coach then never gave the redirect, compression and image size advice in Firefox. Compressed responses still have the content size 0, because Firefox does not give the decoded size [#2738](https://github.com/sitespeedio/browsertime/pull/2738).
+
 ## 29.16.1 - 2026-12-31
 
 ### Fixed
