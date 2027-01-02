@@ -1,5 +1,10 @@
 # Browsertime changelog (we do [semantic versioning](https://semver.org))
 
+## 29.17.1 - 2027-01-02
+
+### Fixed
+* `--consent` finds the cookie banners of more Swedish sites, for example Digitaliseringsmyndigheten ("Ja, jag samtycker"), Uppsala and Gävle kommun ("Tillåt alla kakor") and Region Skåne ("Godkänn kakor"). Before, the tests ran with the banner on the page [#2741](https://github.com/sitespeedio/browsertime/pull/2741) and [#2742](https://github.com/sitespeedio/browsertime/pull/2742).
+
 ## 29.17.0 - 2027-01-01
 
 ### Added
